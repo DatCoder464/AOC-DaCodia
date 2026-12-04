@@ -36,16 +36,8 @@ public class Setup {
         Files.write(javaFile, List.of(output));
     }
 
-    public static boolean fetchPuzzleInput(int year, int day, Path file, String id) {
-        String urlString = urlPattern.formatted(year, day);
-
-        URL url = null;
-        HttpURLConnection con = null;
-
-        if(!Files.exists(file)){
-            System.err.println("Puzzle Input file does not exist.  Be sure to run Generate Puzzle Files first.");
-            return false;
-        }
+    public static String fetchPuzzleInput(int year, int day, Path file, String id) {
+        String urlString = "https://adventofcode.com/%d/day/%d/input".formatted(year, day);
 
         try {
             System.out.println("Fetching Puzzle Input from: " + urlString);
@@ -60,17 +52,34 @@ public class Setup {
             HttpClient client = HttpClient.newHttpClient();
             HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
 
-            Files.write(file, response.body().getBytes());
             Thread.sleep(900 + (int) (Math.random() * 900));
+            return response.body();
         } catch (Exception e) {
             e.printStackTrace();
-            return false;
-        } finally {
-            if (con != null) {
-                con.disconnect();
-            }
+            return null;
         }
-
-        return true;
     }
+
+public static String fetchPuzzleInputslack(int year, int day, String id) {
+    String urlString = "https://adventofcode.com/%d/day/%d/input".formatted(year, day);
+    
+    try {
+        URI uri = URI.create(urlString);
+        HttpRequest request = HttpRequest.newBuilder()
+            .uri(uri)
+            .header("Cookie", "session=" + id)
+            .header("User-Agent", "https://github.com/DatCoder464 by datcoder.hypothermic@gmail.com")
+            .GET()
+            .build();
+
+        HttpClient client = HttpClient.newHttpClient();
+        HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
+
+        Thread.sleep(900 + (int) (Math.random() * 900));
+        return response.body();
+    } catch (Exception e) {
+        e.printStackTrace();
+        return null;
+    }
+}
 }
