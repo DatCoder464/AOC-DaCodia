@@ -7,3 +7,4 @@ public class Day24 {
       Scanner sc = new Scanner(file);
   }
 }
+
