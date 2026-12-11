@@ -1,9 +1,9 @@
 import java.util.Scanner;
 import java.io.File;
 
-public class Day%d {
+public class Day%s {
   public static void main(String[] args) throws Exception {
-      File file = new File("input%d.txt");
+      File file = new File("input%s.txt");
       Scanner sc = new Scanner(file);
   }
 }
